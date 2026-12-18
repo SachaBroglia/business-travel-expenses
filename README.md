@@ -1,5 +1,7 @@
 # Business Travel & Expense Management
 
+[![CI](https://github.com/SachaBroglia/business-travel-expenses/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SachaBroglia/business-travel-expenses/actions/workflows/ci.yml)
+
 A full-stack web application for recording business trips, calculating expense reimbursements, and managing a manager approval workflow. The project originated from a practical business-operations need: reducing manual mileage calculations and standardizing reimbursement requests.
 
 **Status:** portfolio MVP. The original interface is in Italian. The database migration is designed for a new, dedicated Supabase project and contains no real business records.
