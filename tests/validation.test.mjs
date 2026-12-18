@@ -1,0 +1,13 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { validateTrip } from "../lib/trasferte/validation.ts";
+const base = {start: "2026-01-01", end: "2026-01-02", destination: "Demo", odometerStart: "100", odometerEnd: "150", amounts: ["10.25"], quantities: ["2"]};
+test("valid trip", () => assert.equal(validateTrip(base), null));
+test("missing destination", () => assert.ok(validateTrip({...base, destination: " "})));
+test("reversed dates", () => assert.ok(validateTrip({...base, end: "2025-12-31"})));
+test("missing odometer", () => assert.ok(validateTrip({...base, odometerStart: ""})));
+test("reversed odometer", () => assert.ok(validateTrip({...base, odometerEnd: "20"})));
+test("negative expense", () => assert.ok(validateTrip({...base, amounts: ["-1"]})));
+test("invalid expense", () => assert.ok(validateTrip({...base, amounts: ["NaN"]})));
+test("fractional quantity", () => assert.ok(validateTrip({...base, quantities: ["1.5"]})));
+test("no vehicle", () => assert.equal(validateTrip({...base, odometerStart: "", odometerEnd: ""}), null));
